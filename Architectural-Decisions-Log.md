@@ -94,3 +94,4 @@ Undecided
 **Positive consequences:**
 
 **Negative consequences:**
+## ADR-004: Error handling - what errors should be reported to presentation
