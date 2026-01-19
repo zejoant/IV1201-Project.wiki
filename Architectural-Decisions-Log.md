@@ -1,3 +1,1 @@
-häftigt
-
-woaw
+The project will be developed using Client-Side Rendering with a Monolithic Architecture
