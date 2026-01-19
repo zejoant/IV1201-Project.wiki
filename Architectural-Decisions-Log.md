@@ -41,3 +41,32 @@ This approach matches one of the officially supported lecture versions and has e
 * Less independently scalable than a microservices architecture
 * Client-side rendering may require more frontend logic compared to server-side rendering
 * Overall, the benefits outweigh the drawbacks for the scope and requirements of this project.
+
+### ADR-002: Non-Caching Database Synchronization
+
+**Date**: 2026-01-15
+
+**Status**: Accepted
+
+### Context
+
+The course provides two alternatives to database synchronization. The simpler solution is to not use cashing, which is what we chose. This means every call to a service method starts by loading domain objects from the database, and end it by storing now or updated objects.
+
+### Decision
+
+Decided because its easier.
+
+### Rationale
+
+its easier bro.
+
+### Consequences
+
+**Positive consequences:**
+
+* faster and easier to design
+* less prone to bugs and errors
+
+**Negative consequences:**
+
+* slower to use, as it has to load from database more often.
