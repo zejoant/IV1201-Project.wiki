@@ -70,3 +70,27 @@ its easier bro.
 **Negative consequences:**
 
 * slower to use, as it has to load from database more often.
+
+## ADR-003: What Logging to do
+
+**Date**: 2026-01-15
+
+**Status**: Undecided
+
+### Context
+
+What user actions to log to the database is an important decision.
+
+### Decision
+
+Undecided
+
+### Rationale
+
+Undecided
+
+### Consequences
+
+**Positive consequences:**
+
+**Negative consequences:**
