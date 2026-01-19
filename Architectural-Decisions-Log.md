@@ -58,7 +58,7 @@ Decided because its easier.
 
 ### Rationale
 
-its easier bro.
+If performance is a problem, it can be gaining with database caching and in the O/R-mapping framework
 
 ### Consequences
 
