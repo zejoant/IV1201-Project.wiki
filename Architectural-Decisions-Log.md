@@ -1,4 +1,4 @@
-### ADR-001: Client-Side Rendering with a Monolithic Architecture
+## ADR-001: Client-Side Rendering with a Monolithic Architecture
 
 **Date**: 2026-01-15
 
@@ -42,7 +42,7 @@ This approach matches one of the officially supported lecture versions and has e
 * Client-side rendering may require more frontend logic compared to server-side rendering
 * Overall, the benefits outweigh the drawbacks for the scope and requirements of this project.
 
-### ADR-002: Non-Caching Database Synchronization
+## ADR-002: Non-Caching Database Synchronization
 
 **Date**: 2026-01-15
 
