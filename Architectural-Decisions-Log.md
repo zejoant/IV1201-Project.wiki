@@ -95,3 +95,4 @@ Undecided
 
 **Negative consequences:**
 ## ADR-004: Error handling - what errors should be reported to presentation
+## ADR-004: declarative transactions
