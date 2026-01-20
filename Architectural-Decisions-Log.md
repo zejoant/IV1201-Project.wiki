@@ -274,7 +274,22 @@ Using branches allow team members to work more independently without risking con
 Which layers to have in the frontend and backend must be planned to get a proper system design
 
 ### Decision
+We decided to implement a layered architecture with a clear separation between frontend and backend, and with the backend further divided into application, domain, and repository layers, as illustrated below:
 <img width="470" height="284" alt="image" src="https://github.com/user-attachments/assets/93785320-07ab-4fa6-9894-fd3d211e8699" />
+
+### Rationale
+Each layer has a single, well-defined responsibility, making the system easier to understand and maintain.
+
+### Consequences
+
+**Positive consequences:**
+
+* Supports scalability and long-term evolution of the system
+
+**Negative consequences:**
+
+* Requires architectural discipline from developers to avoid bypassing layers
+* Increased initial complexity compared to a simpler, tightly coupled design
 
 ## ADR-010: Cloud Platform
 
@@ -290,6 +305,8 @@ We decided to use the cloud platform Heroku
 
 ### Rationale
 Its free for KTH students, a guide is provided and is known to be user friendly.
+
+### Consequences
 
 **Positive consequences:**
 
