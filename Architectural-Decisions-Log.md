@@ -97,6 +97,31 @@ Undecided
 
 ## ADR-004: Error handling - what errors should be reported to presentation
 ## ADR-005: Declarative transactions
+
+**Date**: 2026-01-20
+
+**Status**: Accepted
+
+### Context
+
+You can either use programmatic or declarative transactions. 
+
+### Decision
+
+We decided to use declarative transactions
+
+### Rationale
+
+Declarative transactions are much easier to use as most of the work is done automatically by simply telling the application to use transactions.
+
+### Consequences
+
+**Positive consequences:**
+* errors are less likely to occur
+* less work
+
+**Negative consequences:**
+
 ## ADR-006: DTO's as interfaces with only get methods
 
 **Date**: 2026-01-20
