@@ -71,11 +71,11 @@ If performance is a problem, it can be gaining with database caching and in the 
 
 * slower to use, as it has to load from database more often.
 
-## ADR-003: What Logging to do
+## ADR-003: Logging errors
 
-**Date**: 2026-01-15
+**Date**: 2026-01-20
 
-**Status**: Undecided
+**Status**: Accepted
 
 ### Context
 
@@ -83,17 +83,19 @@ What user actions to log to the database is an important decision.
 
 ### Decision
 
-Undecided
+Our application will only be logging errors
 
 ### Rationale
 
-Undecided
+Its slow to log everything. Since errors are the most important those will only be logged.
 
 ### Consequences
 
 **Positive consequences:**
+* faster
 
 **Negative consequences:**
+* less debugging information
 
 ## ADR-004: Error handling - what errors should be reported to presentation
 ## ADR-005: Declarative transactions
@@ -146,3 +148,29 @@ Javascript will be used, so java imports cant be used. DTO's as interfaces seems
 * less DTO's
 
 **Negative consequences:**
+
+## ADR-007: Authentication with password and username
+
+**Date**: 2026-01-20
+
+**Status**: Accepted
+
+### Context
+
+What info is needed when logging in to the website.
+
+### Decision
+
+We decided that the user needs to input username and password when logging in.
+
+### Rationale
+
+2-factor authentication could be used but is more work.
+
+### Consequences
+
+**Positive consequences:**
+* less work
+
+**Negative consequences:**
+* less secure
