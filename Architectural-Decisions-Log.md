@@ -165,12 +165,12 @@ We decided that the user needs to input username and password when logging in.
 
 ### Rationale
 
-2-factor authentication could be used but is more work.
+2-factor authentication could be used but requires additional hardware or complex software installations which seems overkill for this case.
 
 ### Consequences
 
 **Positive consequences:**
-* less work
+* does not require any additional hardware or complex software installations
 
 **Negative consequences:**
 * less secure
