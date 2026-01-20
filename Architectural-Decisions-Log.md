@@ -203,7 +203,7 @@ We decided that the user needs to input username and password when logging in.
 **Negative consequences:**
 * less secure
 
-## ADR-007: Persistant authentication
+## ADR-008: Persistant authentication
 
 **Date**: 2026-01-20
 
@@ -233,7 +233,7 @@ The alternative is to use other HTTP header such as Authorization with tokens bu
 
 *Reinvent the HTTP sessions by writing session management is extra "unnecessary" work
 
-## ADR-008: How to use Git with main or branches
+## ADR-009: How to use Git with main or branches
 
 **Date**: 2026-01-20
 
@@ -264,7 +264,7 @@ Using branches allow team members to work more independently without risking con
 * More overhead in terms of push request and code evaluation
 * Requires team discipline
 
-## ADR-009: Backend and frontend layers
+## ADR-010: Backend and frontend layers
 
 **Date**: 2026-01-20
 
@@ -291,7 +291,7 @@ Each layer has a single, well-defined responsibility, making the system easier t
 * Requires architectural discipline from developers to avoid bypassing layers
 * Increased initial complexity compared to a simpler, tightly coupled design
 
-## ADR-010: Cloud Platform
+## ADR-011: Cloud Platform
 
 **Date**: 2026-01-20
 
@@ -316,7 +316,7 @@ Its free for KTH students, a guide is provided and is known to be user friendly.
 
 * Limited regional availability
 
-## ADR-011: General framework and build tools for Backend and Frontend
+## ADR-012: General framework and build tools for Backend and Frontend
 
 **Date**: 2026-01-20
 
