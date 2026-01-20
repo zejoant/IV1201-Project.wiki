@@ -98,6 +98,36 @@ Its slow to log everything. Since errors are the most important those will only 
 * less debugging information
 
 ## ADR-004: Error handling - what errors should be reported to presentation
+
+**Date**: 2026-01-20
+
+**Status**: Accepted
+
+### Context
+
+What errors are most relevant to the user, what is not relevant and does not need to be viewed by the user
+
+### Decision
+
+We decided that users will only receive generalized, user-friendly error messages in the presentation layer.
+Detailed backend error information will not be exposed to the frontend
+
+### Rationale
+
+Generalized error messages improve security by preventing leakage of internal system details, such as database structure, server configuration, or implementation logic. They also improve user experience by avoiding technical messages that are difficult to understand and do not help the user resolve the issue.
+
+### Consequences
+
+**Positive consequences:**
+* Reduced security risk
+* More user-friendly UI/UX
+* Backend can be changed without affecting frontend
+
+**Negative consequences:**
+* Less details for user
+* More backend work
+* Debugging requires backend logs
+
 ## ADR-005: Declarative transactions
 
 **Date**: 2026-01-20
@@ -174,3 +204,64 @@ We decided that the user needs to input username and password when logging in.
 
 **Negative consequences:**
 * less secure
+
+## ADR-007: Persistant authentication
+
+**Date**: 2026-01-20
+
+**Status**: Accepted
+
+### Context
+
+The application requires a way to keep users authenticated across page reloads and browser sessions. Since the application uses client-side rendering, authentication state cannot rely solely on in-memory JavaScript variables. The solution must work with a browser-based frontend communicating with an Express backend via HTTP requests, and should integrate naturally with standard web security mechanisms
+
+### Decision
+
+We decided to implement persistent authentication using HTTP cookies sent in each request.
+
+### Rationale
+
+The alternative is to use other HTTP header such as Authorization with tokens but that is not any better than using cookies. 
+
+### Consequences
+
+**Positive consequences:**
+
+*Cookies facilitates client side handling 
+*Simple frontend implementation with no manual token
+*Works naturally with Express and REST API
+
+**Negative consequences:**
+
+*Reinvent the HTTP sessions by writing session management is extra "unnecessary" work
+
+## ADR-008: How to use Git with main or branches
+
+**Date**: 2026-01-20
+
+**Status**: Accepted
+
+### Context
+
+The team collaborates on the same codebase and needs a structured way to develop features, fix bugs, and integrate changes without destabilizing the main code line. Direct commits to a single branch increase the risk of conflicts, broken builds, and unclear project history however branches require more work with push request and code evaluations.
+
+### Decision
+
+The team decided to use branches
+
+### Rationale
+
+Using branches allow team members to work more independently without risking conflicting merges that can accidentally remove important code, it also improves code quality by forcing code evaluations.
+
+### Consequences
+
+**Positive consequences:**
+
+* Parallel development is easier
+* Main branch is more stable and secure
+* Better commit history
+
+**Negative consequences:**
+
+* More overhead in terms of push request and code evaluation
+* Requires team discipline
