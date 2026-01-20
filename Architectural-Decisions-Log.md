@@ -54,7 +54,7 @@ The course provides two alternatives to database synchronization. The simpler so
 
 ### Decision
 
-Decided because its easier.
+A non-caching database method was chosen because its easier.
 
 ### Rationale
 
@@ -94,6 +94,30 @@ Undecided
 **Positive consequences:**
 
 **Negative consequences:**
+
 ## ADR-004: Error handling - what errors should be reported to presentation
-## ADR-005: declarative transactions
-## ADR-006: drown in DTO
+## ADR-005: Declarative transactions
+## ADR-006: DTO's as interfaces with only get methods
+
+**Date**: 2026-01-20
+
+**Status**: Accepted
+
+### Context
+
+You can choose between DTO's as interfaces, using java.util.Map, javax.sql.rowset.CachedRowset and simply letting each DTO be a unique object.
+
+### Decision
+
+DTO's as interfaces was chosen
+
+### Rationale
+
+Javascript will be used, so java imports cant be used. DTO's as interfaces seems less messy compared to letting each DTO be a unique object.
+
+### Consequences
+
+**Positive consequences:**
+* less DTO's
+
+**Negative consequences:**
