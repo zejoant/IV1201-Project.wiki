@@ -6,8 +6,6 @@
 
 ### Context
 
-The project requires building a web-based recruitment system within a limited time frame. The system must be robust, scalable enough to handle approximately 15,000 applications in a short period, and easy to maintain and extend by the company’s IT department.
-
 The course provides three alternative architectural approaches. The group must choose one based on framework choice, rendering strategy, and architectural style. Future requirements include a mobile application for recruiters and potential extensions of functionality.
 
 ### Decision
@@ -265,3 +263,27 @@ Using branches allow team members to work more independently without risking con
 
 * More overhead in terms of push request and code evaluation
 * Requires team discipline
+
+## ADR-009: Backend and frontend layers
+
+**Date**: 2026-01-20
+
+**Status**: Accepted
+
+### Context
+Which layers to have in the frontend and backend must be planned to get a proper system design
+
+### Decision
+<img width="470" height="284" alt="image" src="https://github.com/user-attachments/assets/93785320-07ab-4fa6-9894-fd3d211e8699" />
+
+## ADR-010: Cloud Platform
+
+**Date**: 2026-01-20
+
+**Status**: Accepted
+
+### Context
+What cloud platform to deploy the applicationon too.
+
+### Decision
+We decided to use the cloud platform Heroku
