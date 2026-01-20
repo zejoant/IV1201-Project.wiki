@@ -95,4 +95,5 @@ Undecided
 
 **Negative consequences:**
 ## ADR-004: Error handling - what errors should be reported to presentation
-## ADR-004: declarative transactions
+## ADR-005: declarative transactions
+## ADR-006: drown in DTO
