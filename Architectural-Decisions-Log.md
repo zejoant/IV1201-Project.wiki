@@ -316,7 +316,7 @@ Its free for KTH students, a guide is provided and is known to be user friendly.
 
 * Limited regional availability
 
-## ADR-010: General framework and build tools for Backend and Frontend
+## ADR-011: General framework and build tools for Backend and Frontend
 
 **Date**: 2026-01-20
 
