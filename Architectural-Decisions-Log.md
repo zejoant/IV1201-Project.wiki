@@ -287,3 +287,6 @@ What cloud platform to deploy the applicationon too.
 
 ### Decision
 We decided to use the cloud platform Heroku
+
+### Rationale
+Its free for KTH students and a guide is provided
