@@ -298,7 +298,7 @@ Each layer has a single, well-defined responsibility, making the system easier t
 **Status**: Accepted
 
 ### Context
-What cloud platform to deploy the applicationon too.
+What cloud platform to deploy the application too.
 
 ### Decision
 We decided to use the cloud platform Heroku
@@ -315,3 +315,41 @@ Its free for KTH students, a guide is provided and is known to be user friendly.
 **Negative consequences:**
 
 * Limited regional availability
+
+## ADR-010: General framework and build tools for Backend and Frontend
+
+**Date**: 2026-01-20
+
+**Status**: Accepted
+
+### Context
+
+The project needs a stable and well-understood set of frameworks and build tools for both backend and frontend development
+
+### Decision
+
+For frontend we decided to use single page application (SPA) with Vue.js 
+For backend we decided to use Node.js with Express to build a REST API
+For build tool we decided to use NPM
+
+### Rationale
+
+Vue.js reactive data model aligns well with client side rendering
+Node.js allows the backend to be written in JavaScript, enabling shared language and mental models across frontend and backend
+Express is a minimal and flexible web framework that is widely adopted, well-documented
+PostgreSQL is a proven, open-source relational database known for reliability
+REST APIs provide a simple, well-understood contract between frontend and backend
+NPM is the standard package manager for the JavaScript ecosystem
+
+### Consequences
+
+**Positive consequences:**
+
+* Faster development through shared JavaScript tooling and language across the stack
+* Good for the team that is familiar with the JS structure
+
+**Negative consequences:**
+
+* Less standardized and more risk around edge cases compared to Java structure
+* Worse at CPU-intensive multi-threaded workloads compared to Java structure
+
