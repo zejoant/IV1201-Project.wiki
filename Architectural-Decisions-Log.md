@@ -69,7 +69,7 @@ If performance is a problem, it can be gaining with database caching and in the 
 
 * slower to use, as it has to load from database more often.
 
-## ADR-003: Logging errors
+## ADR-003: Error-Focused Logging Strategy
 
 **Date**: 2026-01-20
 
@@ -77,23 +77,27 @@ If performance is a problem, it can be gaining with database caching and in the 
 
 ### Context
 
-What user actions to log to the database is an important decision.
+The system is required to log main events, but excessive logging can negatively impact performance, especially during peak load when up to 15,000 applications may be submitted in a short time. The system must balance observability with performance and simplicity.
 
 ### Decision
 
-Our application will only be logging errors
+The application will log errors and exceptional events only, rather than logging all user actions or normal system operations.
 
 ### Rationale
 
-Its slow to log everything. Since errors are the most important those will only be logged.
+Error events provide the highest diagnostic value when investigating system failures or unexpected behavior. Logging all user actions would increase overhead, storage requirements, and complexity without providing enought value for the scope of this project. Given time constraints and performance considerations, error-focused logging is considered sufficient.
 
 ### Consequences
 
 **Positive consequences:**
-* faster
+* Reduced performance overhead from logging
+* Lower storage requirements
+* Simpler logging configuration and maintenance
 
 **Negative consequences:**
-* less debugging information
+* Limited debugging information for insight on the system
+* Less information available for debugging non-error-related issues
+* Reduced support for detailed auditing and usage analysis
 
 ## ADR-004: Error handling - what errors should be reported to presentation
 
