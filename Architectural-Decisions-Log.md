@@ -40,7 +40,7 @@ This approach matches one of the officially supported lecture versions and has e
 * Client-side rendering may require more frontend logic compared to server-side rendering
 * Overall, the benefits outweigh the drawbacks for the scope and requirements of this project.
 
-## ADR-002: Non-Caching Database Synchronization
+## ADR-002: Non-Caching Database Synchronization Strategy
 
 **Date**: 2026-01-15
 
@@ -48,26 +48,28 @@ This approach matches one of the officially supported lecture versions and has e
 
 ### Context
 
-The course provides two alternatives to database synchronization. The simpler solution is to not use cashing, which is what we chose. This means every call to a service method starts by loading domain objects from the database, and end it by storing now or updated objects.
+The course presents two alternative approaches for synchronizing domain objects with the database: using caching mechanisms or performing direct database access for each service operation. The system is expected to be correct, easy to maintain, and implemented within a limited time frame.
 
 ### Decision
 
-A non-caching database method was chosen because its easier.
+The system uses a non-caching database synchronization strategy, meaning that each service method loads the required domain objects from the database at the beginning of the operation and persists new or updated objects at the end.
 
 ### Rationale
 
-If performance is a problem, it can be gaining with database caching and in the O/R-mapping framework
+Avoiding caching significantly simplifies the system design and reduces the risk of consistency-related bugs. Given the expected workload and project scope, direct database access provides sufficient performance while making the system easier to reason about, test, and maintain. If performance becomes an issue in the future, caching can be introduced at the database or O/R mapping level without major architectural changes.
 
 ### Consequences
 
 **Positive consequences:**
 
-* faster and easier to design
-* less prone to bugs and errors
+* Simpler and more predictable system behavior
+* Reduced risk of stale or inconsistent data
+* Easier to design, implement, and debug
 
 **Negative consequences:**
 
-* slower to use, as it has to load from database more often.
+* Increased number of database accesses
+* Potentially lower performance compared to a caching solution under very high load
 
 ## ADR-003: Error-Focused Logging Strategy
 
