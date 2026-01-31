@@ -307,7 +307,7 @@ Each layer has a single, well-defined responsibility, making the system easier t
 What cloud platform to deploy the application too.
 
 ### Decision
-We decided to use the cloud platform Heroku
+We decided to use the cloud platform Azure
 
 ### Rationale
 Its free for KTH students, a guide is provided and is known to be user friendly.
@@ -334,13 +334,13 @@ The project needs a stable and well-understood set of frameworks and build tools
 
 ### Decision
 
-For frontend we decided to use single page application (SPA) with Vue.js 
+For frontend we decided to use single page application (SPA) with React 
 For backend we decided to use Node.js with Express to build a REST API
 For build tool we decided to use NPM
 
 ### Rationale
 
-Vue.js reactive data model aligns well with client side rendering
+React's reactive data model aligns well with client side rendering
 Node.js allows the backend to be written in JavaScript, enabling shared language and mental models across frontend and backend
 Express is a minimal and flexible web framework that is widely adopted, well-documented
 PostgreSQL is a proven, open-source relational database known for reliability
