@@ -359,3 +359,121 @@ NPM is the standard package manager for the JavaScript ecosystem
 * Less standardized and more risk around edge cases compared to Java structure
 * Worse at CPU-intensive multi-threaded workloads compared to Java structure
 
+## ADR-013: Communication
+
+**Date**: 2026-02-04
+
+**Status**: Accepted
+
+### Context
+
+The group needs a standard way of communication
+
+### Decision
+
+The group has decided that they will use discord as the default communication channel for both text and voice communication
+
+### Rationale
+
+Easy to setup, everyone has good knowledge about discord
+
+### Consequences
+
+**Positive consequences:**
+
+* easy setup and minimal travel time
+* good gui for use
+
+**Negative consequences:**
+
+* Minimal physical meetings can impact the group work 
+* Worse audio quality than mumble or teamspeak
+
+## ADR-014: Git branching method
+
+**Date**: 2026-02-04
+
+**Status**: Accepted
+
+### Context
+
+The group members need a standard way of creating branches 
+
+### Decision
+
+The group has decided that they will use person specific branches with the persons name as branch name
+
+### Rationale
+
+Easy to setup and everyone knows who did what
+
+### Consequences
+
+**Positive consequences:**
+
+* easy setup
+* easy to know who did what
+
+**Negative consequences:**
+
+* if people arent confined to certain parts of the code it can get messy if branches have edits across different layers
+
+## ADR-015: Responsibilities
+
+**Date**: 2026-02-04
+
+**Status**: Accepted
+
+### Context
+
+The group members need set responsibilities on how to and what to work on
+
+### Decision
+
+The group has decided that they will preliminarly assign Yunzhu to frontend and the rest on Backend. 
+
+### Rationale
+
+There seems to be more need to have more people on backend work, if frontend demand gets bigger than it will be divided into two groups and 2 people will work on frontend
+
+### Consequences
+
+**Positive consequences:**
+
+* Frontend will be very uniform because only 1 person is working on it
+* Backend implementations can be discussed to greater effect 
+
+**Negative consequences:**
+
+* The Imbalance might create problems and maybe 3 people on backend is too much while 1 person on frontend is too little
+
+## ADR-015: Package versions
+
+**Date**: 2026-02-04
+
+**Status**: Accepted
+
+### Context
+
+The project will need certain packages and each version might act differently.
+
+### Decision
+
+The group has decided that they will use the version that is the most stable and has the most convient features
+
+### Rationale
+
+To avoid unnecessaryhardship not all packages need to be up to date if the update means that there might be security risks, annoying regex, removed features
+
+### Consequences
+
+**Positive consequences:**
+
+* Packages will be more flexible and the development will be easier 
+* more stable releases will improve the security of the web app
+
+**Negative consequences:**
+
+* Old versions might become deprecated and code dependant on features that is removed might become bugs later and will need to be updated
+
+
