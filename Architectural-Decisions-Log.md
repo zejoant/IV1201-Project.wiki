@@ -144,7 +144,7 @@ You can either use programmatic or declarative transactions.
 
 ### Decision
 
-We decided to use declarative transactions
+We decided to use declarative transactions that are called everytime a table from the database is fetched
 
 ### Rationale
 
@@ -475,5 +475,34 @@ To avoid unnecessaryhardship not all packages need to be up to date if the updat
 **Negative consequences:**
 
 * Old versions might become deprecated and code dependant on features that is removed might become bugs later and will need to be updated
+
+## ADR-016: Error handling
+
+**Date**: 2026-02-09
+
+**Status**: Accepted
+
+### Context
+
+You can decide on different types of error handling such as local, centralized and others.
+
+### Decision
+
+We decided to use centralized error handling.
+
+### Rationale
+
+The decision to have centralized error handling was made because it is efficient and offers consistency.
+
+### Consequences
+
+**Positive consequences:**
+
+* Error handling is easier to maintain
+
+**Negative consequences:**
+
+* single point of failure for error handling
+* Reduced awareness of developer for specific errors
 
 
