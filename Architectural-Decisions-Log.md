@@ -505,4 +505,62 @@ The decision to have centralized error handling was made because it is efficient
 * single point of failure for error handling
 * Reduced awareness of developer for specific errors
 
+## ADR-017: Validation strategy
+
+**Date**: 2026-02-18
+
+**Status**: Accepted
+
+### Context
+
+The ApplicationApi currently performs input validation for every route using express-validator inline. For example, /apply validates that expertise and availability are non-empty arrays, and /update_application validates numeric IDs and alphanumeric status
+
+### Decision
+
+Adopt a specific validation strategy:
+
+Apply these schemas per route instead of writing inline validation.
+
+### Rationale
+
+Consistency: Ensures validation rules are applied across the API.
+
+### Consequences
+
+**Positive consequences:**
+
+* No overhead
+
+**Negative consequences:**
+
+* Less clean route definitions
+
+ADR-018: Authorization Dependency
+
+**Date**: 2026-02-18
+
+**Status**: Accepted
+
+### Context
+
+Currently, ApplicationApi routes that require recruiter-level access call Authorization.checkRecruiter(this.contr, req, res) directly within each route handler. This creates tight coupling between the controller (this.contr) and the authorization logic, making routes harder to maintain and test
+
+### Decision
+
+Adopt middleware-based authorization with centralized dependency management
+
+### Rationale
+
+Maintainability: Easier to update authorization rules without modifying each route individually
+Security: Reduces risk of routes bypassing authorization due to human error.
+
+### Consequences
+
+**Positive consequences:**
+
+* Routes are cleaner and easier to read
+
+**Negative consequences:**
+
+* Slight increase in initial complexity due to creating middleware functions
 
