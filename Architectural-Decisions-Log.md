@@ -83,11 +83,14 @@ The system is required to log main events, but excessive logging can negatively 
 
 ### Decision
 
-The application will log errors and exceptional events only, rather than logging all user actions or normal system operations.
+The application will log errors, security related or exceptional events , rather than logging all user actions or normal system operations.
+We decided to utilize the Winston logger library for logging events.
 
 ### Rationale
 
-Error events provide the highest diagnostic value when investigating system failures or unexpected behavior. Logging all user actions would increase overhead, storage requirements, and complexity without providing enought value for the scope of this project. Given time constraints and performance considerations, error-focused logging is considered sufficient.
+Error events provide the highest diagnostic value when investigating system failures or unexpected behavior. Logging all user actions would increase overhead, storage requirements, and complexity without providing enough value for the scope of this project. It is however generally a good idea to log account security related events such as attempts to sign in to or create new accounts especially when those attempts fail, since that could indicate a mayor problem in the system or malicious activity for a real system. Given time constraints and performance considerations, error and security focused logging is considered sufficient.
+
+The choice to use winston.js as done because we are using Node.js and winston.js is one of if not the most commonly and easily used loggers for Node.js, as such it should be easy to implement and it should be easy to find information about how to solve any issues that may arise.
 
 ### Consequences
 
@@ -103,7 +106,7 @@ Error events provide the highest diagnostic value when investigating system fail
 
 ## ADR-004: Error handling - what errors should be reported to presentation
 
-**Date**: 2026-01-20
+**Date**: 2026-02-18
 
 **Status**: Accepted
 
