@@ -538,7 +538,7 @@ Consistency: Ensures validation rules are applied across the API.
 
 * Less clean route definitions
 
-ADR-018: Authorization Dependency
+## ADR-018: Authorization Dependency
 
 **Date**: 2026-02-18
 
@@ -567,7 +567,7 @@ Security: Reduces risk of routes bypassing authorization due to human error.
 
 * Slight increase in initial complexity due to creating middleware functions
 
-ADR-019: Comments
+## ADR-019: Comments
 
 **Date**: 2026-02-19
 
