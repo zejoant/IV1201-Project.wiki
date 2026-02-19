@@ -462,7 +462,18 @@ The project will need certain packages and each version might act differently.
 
 ### Decision
 
-The group has decided that they will use the version that is the most stable and has the most convient features
+The group will use these packages:
+    "bcrypt": "^6.0.0",
+    "cls-hooked": "^4.2.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "express-validator": "^7.3.1",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.18.0",
+    "sequelize": "^6.37.7",
+    "verror": "^1.10.1"
 
 ### Rationale
 
