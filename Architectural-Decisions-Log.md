@@ -567,3 +567,32 @@ Security: Reduces risk of routes bypassing authorization due to human error.
 
 * Slight increase in initial complexity due to creating middleware functions
 
+ADR-019: Comments
+
+**Date**: 2026-02-19
+
+**Status**: Accepted
+
+### Context
+
+There should be some way of communicating/explaining code that anyone who has access to the codebase can access and understand at any given time.
+
+### Decision
+
+Use JSdoc style comments for every function call in backend and frontend with exception for duplicates in edge cases, however duplicate code is generally not good anyway.
+
+### Rationale
+
+JSDoc style comments like javadoc style comments are purposely crafted comments that explain functions short and concise but in good enough detail for anyone to understand
+
+### Consequences
+
+**Positive consequences:**
+
+* Security: Reduces risk of human error with properly written comments
+* Clean and uniform comment structure
+
+**Negative consequences:**
+
+* Maintance has to be addressed when updating old code and there is overhead to writing jsdoc comments
+
