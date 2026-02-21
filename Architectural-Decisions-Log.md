@@ -607,3 +607,32 @@ JSDoc style comments like javadoc style comments are purposely crafted comments 
 
 * Maintance has to be addressed when updating old code and there is overhead to writing jsdoc comments
 
+## ADR-020: Browser Testing
+
+**Date**: 2026-02-21
+
+**Status**: Accepted
+
+### Context
+
+There should be some standard for testing that the web app works on all browsers continously during development 
+
+### Decision
+
+The decision was made to manually test the browsers, firefox, edge, chrome after every accepted PR
+
+### Rationale
+
+The testing is done fairly quickly so the overhead from creating a testing script and managing it is not worth it.
+
+### Consequences
+
+**Positive consequences:**
+
+* No overhead
+* Testing is manually so edge cases can be checked 
+
+**Negative consequences:**
+
+* Automating tests will be faster if the app grows bigger
+
