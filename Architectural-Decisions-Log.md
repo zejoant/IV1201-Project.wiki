@@ -607,32 +607,235 @@ JSDoc style comments like javadoc style comments are purposely crafted comments 
 
 * Maintance has to be addressed when updating old code and there is overhead to writing jsdoc comments
 
-## ADR-020: Browser Testing
+## ADR-020: Localization
 
-**Date**: 2026-02-21
+**Date**: 2026-02-20
 
 **Status**: Accepted
 
 ### Context
 
-There should be some standard for testing that the web app works on all browsers continously during development 
+The application should support users who speak different languages. Since the system may be used by both Swedish and international users, the user interface must support multiple languages. All user-visible text should therefore be possible to translate without modifying the application logic.
 
 ### Decision
 
-The decision was made to manually test the browsers, firefox, edge, chrome after every accepted PR
+The system uses **i18next** for localization. All text on the website is stored in translation files and can be displayed in either **English or Swedish** depending on the user's language selection.
 
 ### Rationale
 
-The testing is done fairly quickly so the overhead from creating a testing script and managing it is not worth it.
+i18next is a widely used localization library for JavaScript applications and integrates well with React. It allows developers to separate UI text from application logic and manage translations in structured translation files.
+
+This makes it easier to maintain the system and allows additional languages to be added in the future without major code changes.
 
 ### Consequences
 
 **Positive consequences:**
 
-* No overhead
-* Testing is manually so edge cases can be checked 
+* Supports both Swedish and English users
+* UI text is separated from application logic
+* Additional languages can easily be added in the future
 
 **Negative consequences:**
 
-* Automating tests will be faster if the app grows bigger
+* Developers must remember to add new UI text to translation files
+* Slightly increased development complexity
 
+
+## ADR-021: Backend unit testing strategy
+
+**Date**: 2026-02-20
+
+**Status**: Accepted
+
+### Context
+
+The backend contains critical business logic, database access, and API endpoints. To ensure the correctness of the system and prevent regressions when making changes, automated tests are needed.
+
+### Decision
+
+The backend uses **Jest** as the testing framework together with **Supertest** for testing HTTP endpoints.
+
+Tests are written to cover all backend layers including:
+
+* Application layer
+* Domain logic
+* Repository layer
+* API routes
+
+### Rationale
+
+Jest is a widely used testing framework in the JavaScript ecosystem and integrates well with Node.js. Supertest allows API endpoints to be tested by simulating HTTP requests to the Express application without needing to run the server externally.
+
+Testing all backend layers ensures that both business logic and API functionality behave correctly.
+
+### Consequences
+
+**Positive consequences:**
+
+* Increased reliability of backend functionality
+* Early detection of bugs and regressions
+* Easier refactoring of backend code
+
+**Negative consequences:**
+
+* Increased development time due to writing and maintaining tests
+* Tests must be updated when APIs or logic change
+
+
+## ADR-022: Frontend unit testing strategy
+
+**Date**: 2026-02-20
+
+**Status**: Accepted
+
+### Context
+
+The frontend contains user interface components, UI logic, and interactions with the backend API. Automated testing is needed to verify that these components behave as expected and to prevent regressions when modifying the frontend code.
+
+### Decision
+
+The frontend uses **Vitest** as the unit testing framework.
+
+Tests are written to cover the frontend layers including:
+
+* React components
+* UI logic
+* Utility functions
+* Application state logic
+
+### Rationale
+
+Vitest integrates well with modern frontend tooling and provides fast test execution. It works well with React applications and allows developers to test component behavior and application logic.
+
+Automated testing helps ensure the reliability of the user interface and reduces the risk of introducing bugs when modifying frontend code.
+
+### Consequences
+
+**Positive consequences:**
+
+* Improved reliability of frontend code
+* Faster detection of UI regressions
+* Easier maintenance and refactoring
+
+**Negative consequences:**
+
+* Additional time required to write and maintain tests
+* Some UI behavior may still require end-to-end testing
+
+
+## ADR-023: Cross-browser testing strategy
+
+**Date**: 2026-02-20
+
+**Status**: Accepted
+
+### Context
+
+The application must function correctly across multiple web browsers. Different browsers may interpret JavaScript, CSS, and web APIs differently, which can lead to inconsistencies in how the application behaves.
+
+### Decision
+
+Before merging code into the **main** branch, the application is tested on the required browsers:
+
+* Firefox
+* Chrome
+* Edge
+
+### Rationale
+
+Testing across multiple browsers ensures that the application behaves consistently for different users. Performing these tests before merging changes helps prevent browser-specific bugs from entering the main codebase.
+
+### Consequences
+
+**Positive consequences:**
+
+* Improved compatibility across major browsers
+* Reduced risk of browser-specific bugs
+* More reliable user experience
+
+**Negative consequences:**
+
+* Additional manual testing effort before merging code
+* Slightly slower development workflow
+
+
+## ADR-024: Acceptance testing
+
+**Date**: 2026-02-20
+
+**Status**: Accepted
+
+### Context
+
+Unit tests verify individual components and functions, but they do not guarantee that the entire system works correctly from the user's perspective. End-to-end testing is therefore required to verify that the system behaves correctly when a user interacts with the website.
+
+### Decision
+
+The system uses **Cypress** for acceptance testing.
+
+Acceptance tests cover:
+
+* All pages on the website
+* Main user flows
+* Important interactions between frontend and backend
+
+Examples include:
+
+* User registration
+* User login
+* Submitting an application
+* Recruiters reviewing applications
+
+### Rationale
+
+Cypress allows developers to simulate real user interactions within a browser. This ensures that both the frontend and backend work correctly together and that the system behaves as expected from the user's perspective.
+
+### Consequences
+
+**Positive consequences:**
+
+* Verifies the complete system behavior
+* Detects integration issues between frontend and backend
+* Increases confidence when deploying changes
+
+**Negative consequences:**
+
+* Tests can take longer to run compared to unit tests
+* UI changes may require updates to acceptance tests
+
+
+## ADR-025: Project documentation
+
+**Date**: 2026-02-20
+
+**Status**: Accepted
+
+### Context
+
+Future developers may need to understand, run, and extend the system after the current development team has finished the project. Without documentation, it may be difficult to understand how to set up the project or how the system is structured.
+
+### Decision
+
+The project repository includes a **README file** in GitHub that describes:
+
+* How to install and run the project
+* Required dependencies
+* Environment variable configuration
+* How to run tests
+* The general structure of the project
+
+### Rationale
+
+Providing documentation lowers the barrier for future developers to continue development. It ensures that the system remains understandable and maintainable after the course project ends.
+
+### Consequences
+
+**Positive consequences:**
+
+* Easier onboarding for new developers
+* Clear instructions for running and testing the project
+* Improved maintainability
+
+**Negative consequences:**
+
+* Documentation must be updated when the project changes
