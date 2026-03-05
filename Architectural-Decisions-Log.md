@@ -655,31 +655,20 @@ The backend contains critical business logic, database access, and API endpoints
 
 The backend uses **Jest** as the testing framework together with **Supertest** for testing HTTP endpoints.
 
-Tests are written to cover all backend layers including:
-
-* Application layer
-* Domain logic
-* Repository layer
-* API routes
-
 ### Rationale
 
-Jest is a widely used testing framework in the JavaScript ecosystem and integrates well with Node.js. Supertest allows API endpoints to be tested by simulating HTTP requests to the Express application without needing to run the server externally.
-
-Testing all backend layers ensures that both business logic and API functionality behave correctly.
+Jest is a widely used and works well with Node.js. Supertest allows API endpoints to be tested. Testing all backend layers ensures that both business logic and API functionality behave correctly.
 
 ### Consequences
 
 **Positive consequences:**
 
 * Increased reliability of backend functionality
-* Early detection of bugs and regressions
-* Easier refactoring of backend code
+* Early detection of bugs
 
 **Negative consequences:**
 
-* Increased development time due to writing and maintaining tests
-* Tests must be updated when APIs or logic change
+* Maintaning tests takes work
 
 
 ## ADR-022: Frontend unit testing strategy
@@ -694,33 +683,22 @@ The frontend contains user interface components, UI logic, and interactions with
 
 ### Decision
 
-The frontend uses **Vitest** as the unit testing framework.
-
-Tests are written to cover the frontend layers including:
-
-* React components
-* UI logic
-* Utility functions
-* Application state logic
+The frontend uses **Vitest** as the unit testing framework and cover all frontend layers.
 
 ### Rationale
 
-Vitest integrates well with modern frontend tooling and provides fast test execution. It works well with React applications and allows developers to test component behavior and application logic.
-
-Automated testing helps ensure the reliability of the user interface and reduces the risk of introducing bugs when modifying frontend code.
+Vitest works well with React and is supposed to be simple and easy to setup and use. Automated testing helps ensure the reliability of the user interface and reduces the risk of introducing bugs when modifying frontend code.
 
 ### Consequences
 
 **Positive consequences:**
 
 * Improved reliability of frontend code
-* Faster detection of UI regressions
-* Easier maintenance and refactoring
+* Faster detection of problems with the frontend
 
 **Negative consequences:**
 
-* Additional time required to write and maintain tests
-* Some UI behavior may still require end-to-end testing
+* It takes more work to maintan the tests.
 
 
 ## ADR-023: Cross-browser testing strategy
@@ -771,20 +749,7 @@ Unit tests verify individual components and functions, but they do not guarantee
 
 ### Decision
 
-The system uses **Cypress** for acceptance testing.
-
-Acceptance tests cover:
-
-* All pages on the website
-* Main user flows
-* Important interactions between frontend and backend
-
-Examples include:
-
-* User registration
-* User login
-* Submitting an application
-* Recruiters reviewing applications
+The system uses **Cypress** for acceptance testing. Acceptance tests cover all pages on the website, main user flows and important interactions between frontend and backend.
 
 ### Rationale
 
