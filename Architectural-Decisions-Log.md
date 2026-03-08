@@ -804,3 +804,31 @@ Providing documentation lowers the barrier for future developers to continue dev
 **Negative consequences:**
 
 * Documentation must be updated when the project changes
+
+## ADR-026: Password Hashing with bcrypt
+
+**Date**: 2026-02-20
+
+**Status**: Accepted
+
+### Context
+
+The application requires users to authenticate using a username and password. Storing passwords in plain text would pose asecurity risk. Therefore a good idea is to hash passwords.
+
+### Decision
+
+The system uses bcrypt to hash user passwords before storing them in the database. Passwords are never stored in plain text. During authentication, the password provided by the user is compared with the stored hash using bcrypt’s comparison function.
+
+### Rationale
+
+By hashing passwords before storage, the system ensures that even if the database were compromised, attackers would not have direct access to user passwords.
+
+### Consequences
+
+**Positive consequences:**
+
+* Improved security for user credentials
+
+**Negative consequences:**
+
+* we cant check our passwords in the database, making debugging harder
